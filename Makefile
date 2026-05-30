@@ -1,13 +1,17 @@
+COMPOSE = docker compose -f deployment/docker-compose.yml \
+  --env-file config.env \
+  --env-file secrets.env
+
 .PHONY: up down logs ps
 
 up:
-	docker compose -f deployment/docker-compose.yml up --build -d
+	$(COMPOSE) up --build -d
 
 down:
-	docker compose -f deployment/docker-compose.yml down
+	$(COMPOSE) down
 
 logs:
-	docker compose -f deployment/docker-compose.yml logs -f
+	$(COMPOSE) logs -f
 
 ps:
-	docker compose -f deployment/docker-compose.yml ps
+	$(COMPOSE) ps
