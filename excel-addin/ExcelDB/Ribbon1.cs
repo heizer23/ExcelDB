@@ -30,7 +30,7 @@ namespace ExcelDB
             {
                 string json;
                 using (var client = new System.Net.WebClient())
-                    json = client.DownloadString("http://localhost:8000/api/key-figures");
+                    json = client.DownloadString("http://192.168.178.89:8000/api/key-figures");
 
                 var serializer = new System.Web.Script.Serialization.JavaScriptSerializer();
                 var items = serializer.Deserialize<List<Dictionary<string, object>>>(json);
