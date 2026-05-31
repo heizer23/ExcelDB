@@ -16,6 +16,18 @@ def health():
     return {"status": "ok"}
 
 
+@app.get("/api/key-figures")
+def list_key_figures():
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT id, name, created_at FROM key_figures ORDER BY created_at")
+            rows = cur.fetchall()
+            return [{"id": str(r[0]), "name": r[1], "created_at": r[2].isoformat()} for r in rows]
+    finally:
+        put_conn(conn)
+
+
 @app.post("/api/key-figures", status_code=201)
 def create_key_figure(payload: KeyFigureCreate):
     conn = get_conn()

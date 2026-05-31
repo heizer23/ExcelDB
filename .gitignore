@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 *.pyo
 .DS_Store
+
+# C# build output
+excel-addin/**/bin/
+excel-addin/**/obj/
+excel-addin/**/.vs/
